@@ -306,7 +306,7 @@ rshue-com-cert-1-888841223-3475974888             rshue.com   28s
 NAME             READY   SECRET          AGE
 rshue-com-cert   False   rshue-com-tls   45s
 
-#  kubectl get challenge
+# kubectl get challenge
 NAME                                    STATE     DOMAIN      AGE
 rshue-com-cert-1-888841223-1344505179   valid     rshue.com   118s
 rshue-com-cert-1-888841223-3475974888   pending   rshue.com   118s
@@ -350,7 +350,7 @@ rshue-com-tls   kubernetes.io/tls   2      8m38s
 Not Before: Aug  2 20:52:54 2026 GMT
 Not After : Oct 31 20:52:53 2026 GMT
 Subject: CN = rshue.com
-DNS:*.rshue.com, DNS:rshue.com
+DNS: *.rshue.com, DNS:rshue.com
 ```
 
 So far, three Secrets have been created:
@@ -612,6 +612,8 @@ Verify end-to-end connectivity through the Gateway, HTTPRoute, Service, and appl
 When a client sends a request to https://test.rshue.com/hc, the request is first directed to the external load balancer created for the Gateway. The load balancer forwards the request to the Cilium Gateway running on one of the cluster nodes, where the eBPF datapath handles packet processing and Envoy performs Layer 7 processing, such as TLS termination and HTTP routing.
 
 The routing rules defined by the HTTPRoute resource instruct the Gateway to forward requests matching the /hc path to the myapp-svc Kubernetes Service. Cilium then uses its eBPF-based service load balancer to select one of the available backend Pods, which may reside on the local node or on another node in the cluster. Finally, the request is delivered to the selected application Pod on port 8888.
+
+**Request Flow:**
 
 ``` yaml
 https://test.rshue.com/hc
