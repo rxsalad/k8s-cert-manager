@@ -129,7 +129,7 @@ _acme-challenge.<domain>
 
 Let's Encrypt validates these records to prove domain ownership.
 
-Navigate to Cloudflare → Manage Account → Account API Tokens and create a new API token with the following settings:
+[Navigate to Cloudflare](https://dash.cloudflare.com/) → Manage Account → Account API Tokens and create a new API token with the following settings:
 
 ``` yaml
 Domain: rshue.com
@@ -519,10 +519,9 @@ spec:
       targetPort: 8888 # Container port
 ```
 
-Apply the application:
+Deploy the application:
 
 ``` bash
-
 # kubectl apply -f cert-manager/myapp.yaml 
 deployment.apps/myapp created
 service/myapp-svc created
@@ -530,9 +529,9 @@ service/myapp-svc created
 # kubectl delete -f cert-manager/myapp.yaml 
 
 # kubectl get all
-NAME                         READY   STATUS    RESTARTS   AGE
-pod/myapp-64c8ff8664-2ldmx   1/1     Running   0          29s
-pod/myapp-64c8ff8664-pzs7c   1/1     Running   0          29s
+NAME                     READY   STATUS    RESTARTS   AGE    IP             NODE                 NOMINATED NODE   READINESS GATES
+myapp-64c8ff8664-2ldmx   1/1     Running   0          133m   10.135.1.204   rs-cpu-pool-37zxhl   <none>           <none>
+myapp-64c8ff8664-pzs7c   1/1     Running   0          133m   10.135.0.99    rs-cpu-pool-37i198   <none>           <none>
 
 NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IP     PORT(S)         AGE
 service/myapp-svc                    ClusterIP      10.134.36.77    <none>          80/TCP          29s
@@ -542,6 +541,13 @@ deployment.apps/myapp   2/2     2            2           29s
 
 NAME                               DESIRED   CURRENT   READY   AGE
 replicaset.apps/myapp-64c8ff8664   2         2         2       29s
+
+# kubectl get nodes -o wide
+NAME                        STATUS   ROLES    AGE     VERSION   INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                       KERNEL-VERSION                CONTAINER-RUNTIME
+rs-cpu-pool-37i198          Ready    <none>   4d4h    v1.36.0   10.134.0.3    168.144.58.174   Debian GNU/Linux 13 (trixie)   6.12.95+deb13-amd64 (amd64)   containerd://2.2.3
+rs-cpu-pool-37zxhl          Ready    <none>   9h      v1.36.0   10.134.0.6    168.144.61.174   Debian GNU/Linux 13 (trixie)   6.12.95+deb13-amd64 (amd64)   containerd://2.2.3
+rs-mn-mi355x8-pool-3708jg   Ready    <none>   2d12h   v1.36.0   10.134.0.5    168.144.61.118   Debian GNU/Linux 13 (trixie)   6.12.95+deb13-amd64 (amd64)   containerd://2.2.3
+rs-mn-mi355x8-pool-37i19u   Ready    <none>   4d4h    v1.36.0   10.134.0.4    168.144.58.88    Debian GNU/Linux 13 (trixie)   6.12.95+deb13-amd64 (amd64)   containerd://2.2.3
 ```
 
 ### Create an HTTPRoute
