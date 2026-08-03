@@ -1,0 +1,19 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer # A ClusterIssuer is referenced (used) whenever a certificate is issued or renewed.
+metadata:
+  name: letsencrypt-dns
+spec:
+  acme: # protocol used to solve ACME challenges
+    email: <your-email> # notify the user about expiring certificates
+    server: https://acme-v02.api.letsencrypt.org/directory # limits of 50 certs per registered domain per week, switch to staging server for testing to avoid hitting this limit
+    #server: https://acme-staging-v02.api.letsencrypt.org/directory # staging server for testing, switch to production server for real certificates
+
+    privateKeySecretRef: # Auto-generated secret used to store the ACME account private key
+      name: letsencrypt-account-key # Represents your account
+
+    solvers: # Verify domain ownership by solving a DNS-01 challenge using Cloudflare
+    - dns01:
+        cloudflare:
+          apiTokenSecretRef:
+            name: cloudflare-api-token
+            key: api-token
