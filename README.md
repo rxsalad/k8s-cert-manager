@@ -2,6 +2,23 @@
 
 [中文文档 (Chinese)](README-CN.md)
 
+## Table of Contents
+
+- [Documentation and Resources](#documentation-and-resources)
+- [Step 1: Install cert-manager](#step-1-install-cert-manager)
+- [Step 2: Configure Cloudflare API Token](#step-2-configure-cloudflare-api-token)
+- [Step 3: Create Kubernetes Secret](#step-3-create-kubernetes-secret)
+- [Step 4: Configure Let's Encrypt ClusterIssuer](#step-4-configure-lets-encrypt-clusterissuer)
+- [Step 5: Create a Certificate](#step-5-create-a-certificate)
+- [Step 6: Deploy a Gateway Using the Certificate](#step-6-deploy-a-gateway-using-the-certificate)
+  - [Ingress and Gateway API](#ingress-and-gateway-api)
+  - [Deploy a Gateway](#deploy-a-gateway)
+- [Step 7: Add a DNS Record in Cloudflare](#step-7-add-a-dns-record-in-cloudflare)
+- [Step 8: Deploy an Application with an HTTPRoute](#step-8-deploy-an-application-with-an-httproute)
+  - [Create the Application Deployment and Service](#create-the-application-deployment-and-service)
+  - [Create an HTTPRoute](#create-an-httproute)
+  - [Client Test](#client-test)
+
 This document demonstrates how to deploy a production-style HTTPS ingress architecture on Kubernetes using:
 
 - cert-manager for automated TLS certificate lifecycle management

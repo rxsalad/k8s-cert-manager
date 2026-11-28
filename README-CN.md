@@ -1,5 +1,24 @@
 # Kubernetes HTTPS:cert-manager 与 Gateway API
 
+[English Documentation](README.md)
+
+## 目录
+
+- [文档与资源](#文档与资源)
+- [第 1 步:安装 cert-manager](#第-1-步安装-cert-manager)
+- [第 2 步:配置 Cloudflare API Token](#第-2-步配置-cloudflare-api-token)
+- [第 3 步:创建 Kubernetes Secret](#第-3-步创建-kubernetes-secret)
+- [第 4 步:配置 Let's Encrypt ClusterIssuer](#第-4-步配置-lets-encrypt-clusterissuer)
+- [第 5 步:创建 Certificate](#第-5-步创建-certificate)
+- [第 6 步:使用该证书部署 Gateway](#第-6-步使用该证书部署-gateway)
+  - [Ingress 与 Gateway API](#ingress-与-gateway-api)
+  - [部署 Gateway](#部署-gateway)
+- [第 7 步:在 Cloudflare 添加 DNS 记录](#第-7-步在-cloudflare-添加-dns-记录)
+- [第 8 步:部署应用并配置 HTTPRoute](#第-8-步部署应用并配置-httproute)
+  - [创建应用 Deployment 和 Service](#创建应用-deployment-和-service)
+  - [创建 HTTPRoute](#创建-httproute)
+  - [客户端测试](#客户端测试)
+
 本文档演示如何在 Kubernetes 上部署生产级 HTTPS 入口架构,使用以下组件:
 
 - cert-manager:自动化 TLS 证书生命周期管理
