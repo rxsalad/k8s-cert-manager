@@ -1,5 +1,7 @@
 # Kubernetes HTTPS with cert-manager and Gateway API
 
+[中文文档 (Chinese)](README-CN.md)
+
 This document demonstrates how to deploy a production-style HTTPS ingress architecture on Kubernetes using:
 
 - cert-manager for automated TLS certificate lifecycle management
