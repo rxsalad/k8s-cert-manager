@@ -399,6 +399,14 @@ Kubernetes Service 提供服务发现、稳定的虚拟地址和到后端 Pod �
 
 **Gateway API** 是下一代 Kubernetes 网络 API,旨在以更灵活、面向角色的模型扩展并改进 Ingress。它将基础设施职责(Gateway)与应用路由配置(HTTPRoute)分离,并原生支持流量切分、基于 header 的路由、TCP/UDP 路由、多团队管理等高级能力。
 
+**Gateway API 与它的实现**
+
+Gateway API 本身只是一套 Kubernetes 官方 API 规范(资源定义和行为约定),并不包含具体实现。哪个控制器来实现由 `spec.gatewayClassName` 引用的 **GatewayClass** 决定——这与 Ingress 依赖 Ingress Controller(如 NGINX、Traefik)的模式类似,但把"规范与实现分离"做得更彻底:Gateway、HTTPRoute 等资源定义与实现无关,切换实现只需改 `gatewayClassName`,应用侧的路由配置(HTTPRoute)可以原样保留。
+
+常见实现包括:Cilium(eBPF + Envoy)、Istio、Envoy Gateway、NGINX、Traefik,以及各云厂商(GKE、AWS 等)。
+
+本文使用 Cilium 实现:`cilium` GatewayClass(controller 为 `io.cilium/gateway-controller`)随 Cilium(启用 Gateway API)一起安装。其特点是 L3/L4 转发在内核中由 eBPF 完成,仅在需要 TLS 终止、HTTP 路由等 L7 处理时才使用 Envoy。
+
 借助 Cilium 等 eBPF 方案,Gateway API 可以使用优化的数据路径:
 
 ```
@@ -443,7 +451,7 @@ spec:
 
 该 Gateway 资源定义了一个由 Cilium 管理的 HTTPS 入口,用于外部流量进入 Kubernetes 集群。它在 443 端口为主机名 test.rshue.com 创建 HTTPS 监听器,并使用存储在 Kubernetes Secret rshue-com-tls 中的 TLS 证书进行 TLS 终止。
 
-gatewayClassName: cilium 字段指示 Kubernetes 使用 Cilium Gateway API 控制器来供给并管理此 Gateway。Cilium 会配置所需的网络数据路径以及(在需要四到七层处理时的)Envoy 代理,来处理进入的 HTTPS 流量。
+gatewayClassName: cilium 字段指示 Kubernetes 使用 Cilium Gateway API 控制器来供给并管理此 Gateway。Cilium 会配置所需的网络数据路径以及(在需要七层处理时的)Envoy 代理,来处理进入的 HTTPS 流量。
 
 Gateway 仅定义网络入口和监听器配置。应用特定的路由规则通过 HTTPRoute 等资源单独配置,这些资源附加到该 Gateway 并将请求转发到后端 Service。
 

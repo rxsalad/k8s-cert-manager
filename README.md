@@ -399,6 +399,14 @@ The Kubernetes Service provides service discovery, stable virtual addressing, an
 
 **Gateway API** is the next-generation Kubernetes networking API designed to extend and improve upon Ingress with a more flexible, role-oriented model. It separates infrastructure responsibilities (Gateway) from application routing configuration (HTTPRoute) and provides native support for advanced capabilities such as traffic splitting, header-based routing, TCP/UDP routing, and multi-team management.
 
+**Gateway API and its implementations**
+
+Gateway API itself is only an official Kubernetes API specification (resource definitions and behavior contracts); it does not include a concrete implementation. Which controller implements it is determined by the **GatewayClass** referenced in `spec.gatewayClassName`. This is similar to how Ingress relies on an Ingress Controller (such as NGINX or Traefik), but the separation of specification and implementation is more thorough: resources such as Gateway and HTTPRoute are implementation-agnostic, and switching implementations only requires changing `gatewayClassName`, while application-side routing configuration (HTTPRoute) can be kept as is.
+
+Common implementations include Cilium (eBPF + Envoy), Istio, Envoy Gateway, NGINX, Traefik, and cloud providers (GKE, AWS, etc.).
+
+This document uses the Cilium implementation: the `cilium` GatewayClass (controller `io.cilium/gateway-controller`) is installed together with Cilium (with Gateway API enabled). Its distinguishing feature is that L3/L4 forwarding is handled in the kernel by eBPF, and Envoy is only used when L7 processing such as TLS termination or HTTP routing is required.
+
 With eBPF-based solutions such as Cilium, Gateway API can leverage an optimized data path:
 
 ```
